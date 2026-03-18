@@ -1,0 +1,124 @@
+/* GLOBAL */
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #0f0f1a, #050510);
+  font-family: 'Orbitron', 'Arial', sans-serif;
+  color: #e0e0ff;
+}
+
+/* CONTAINER */
+.app-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* TITLE */
+h1 {
+  text-align: center;
+  color: #00f7ff;
+  text-shadow: 0 0 10px #00f7ff, 0 0 20px #00f7ff;
+}
+
+/* CARD */
+.card {
+  background: rgba(20, 20, 40, 0.8);
+  border: 1px solid #00f7ff33;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 0 10px #00f7ff22;
+  backdrop-filter: blur(10px);
+}
+
+/* INPUTS */
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  background: #0a0a1a;
+  border: 1px solid #00f7ff55;
+  border-radius: 6px;
+  color: #fff;
+  outline: none;
+}
+
+input:focus, textarea:focus {
+  border-color: #ff00ff;
+  box-shadow: 0 0 10px #ff00ff;
+}
+
+/* BUTTONS */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 15px;
+  transition: 0.2s;
+}
+
+/* PRIMARY BUTTON */
+.btn-primary {
+  background: linear-gradient(45deg, #00f7ff, #ff00ff);
+  color: black;
+  font-weight: bold;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 15px #ff00ff, 0 0 25px #00f7ff;
+}
+
+/* SECONDARY BUTTON */
+.btn-secondary {
+  background: transparent;
+  border: 1px solid #00f7ff;
+  color: #00f7ff;
+}
+
+.btn-secondary:hover {
+  background: #00f7ff;
+  color: black;
+}
+
+/* LIKE BUTTON */
+.btn-like {
+  background: transparent;
+  border: 1px solid #ff00ff;
+  color: #ff00ff;
+}
+
+.btn-like:hover {
+  background: #ff00ff;
+  color: black;
+  box-shadow: 0 0 10px #ff00ff;
+}
+
+/* POST TEXT */
+.post-author {
+  color: #00f7ff;
+  font-weight: bold;
+}
+
+.post-time {
+  color: #888;
+  font-size: 12px;
+}
+
+/* COMMENTS */
+.comments {
+  margin-top: 10px;
+  padding-left: 10px;
+  border-left: 2px solid #00f7ff;
+}
+
+.comment {
+  margin-bottom: 5px;
+}
+
+.comment strong {
+  color: #ff00ff;
+}
+
+/* GLOW EFFECT */
+.glow {
+  text-shadow: 0 0 5px #00f7ff, 0 0 10px #00f7ff;
+}

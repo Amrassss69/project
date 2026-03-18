@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: social-app-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: social-app
+    networks:
+      - social-app-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: social-app-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - social-app-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: social-app-backend
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongodb
+      - redis
+    environment:
+      PORT: 5000
+      MONGO_URI: mongodb://mongodb:27017/social-app
+      JWT_SECRET: ${JWT_SECRET:-your_jwt_secret_key_here}
+      REDIS_PORT: 6379
+      NODE_ENV: production
+    networks:
+      - social-app-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/feed"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  frontend:
+    build:
+      context: ./my-app
+      dockerfile: Dockerfile
+    container_name: social-app-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    environment:
+      VITE_API_URL: http://backend:5000/api
+    networks:
+      - social-app-network
+
+volumes:
+  mongodb_data:
+  redis_data:
+
+networks:
+  social-app-network:
+    driver: bridge
